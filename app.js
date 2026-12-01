@@ -707,63 +707,63 @@
       ctx.fillText(d.short, lbl.x, lbl.y);
     });
 
-    // 右侧性格特写 + 维度列表
+    // 右侧性格特写 + 穿越彩蛋
     const rightX = 532;
     const rightW = W - rightX - 102;
     ctx.textAlign = "left";
     ctx.textBaseline = "top";
     ctx.fillStyle = "#1e2328";
-    ctx.font = `700 26px ${serif}`;
-    ctx.fillText("◆ 灵魂特写", rightX, 728);
+    ctx.font = `700 25px ${serif}`;
+    ctx.fillText("◆ 灵魂特写", rightX, 720);
 
     ctx.fillStyle = "#4b535b";
-    ctx.font = `400 23px ${sans}`;
-    wrapText(ctx, p.summary, rightX, 770, rightW, 36, 5);
+    ctx.font = `400 21.5px ${sans}`;
+    wrapText(ctx, p.summary, rightX, 758, rightW, 33, 5);
 
-    // 右侧下方六维迷你条
     ctx.fillStyle = "#1e2328";
     ctx.font = `700 24px ${serif}`;
-    ctx.fillText("◆ 穿越彩蛋", rightX, 972);
+    ctx.fillText("◆ 穿越彩蛋", rightX, 940);
     ctx.fillStyle = "#5c4a2e";
-    ctx.font = `400 21.5px ${sans}`;
-    wrapText(ctx, p.easterEgg, rightX, 1010, rightW, 33, 3);
+    ctx.font = `400 20.5px ${sans}`;
+    wrapText(ctx, p.easterEgg, rightX, 976, rightW, 31, 4);
 
     // 9. 底部社交对比卡（灵魂搭子 + 宿敌）
-    const boxY = 1138;
+    const boxY = 1124;
+    const boxH = 160;
     const boxW = (W - 204 - 22) / 2;
-    drawRoundRect(ctx, 102, boxY, boxW, 134, 18);
+    drawRoundRect(ctx, 102, boxY, boxW, boxH, 18);
     ctx.fillStyle = "rgba(43, 74, 86, 0.06)";
     ctx.fill();
     ctx.fillStyle = "#6c747c";
-    ctx.font = `500 21px ${sans}`;
-    ctx.fillText("灵魂共振搭子", 128, boxY + 20);
+    ctx.font = `500 20px ${sans}`;
+    ctx.fillText("灵魂共振搭子", 128, boxY + 18);
     ctx.fillStyle = "#2b4a56";
-    ctx.font = `700 34px ${serif}`;
-    ctx.fillText(p.soulmate.name, 128, boxY + 52);
+    ctx.font = `700 32px ${serif}`;
+    ctx.fillText(p.soulmate.name, 128, boxY + 48);
     ctx.fillStyle = "#565e66";
     ctx.font = `400 19px ${sans}`;
-    wrapText(ctx, p.soulmate.desc, 128, boxY + 96, boxW - 50, 26, 1);
+    wrapText(ctx, p.soulmate.desc, 128, boxY + 94, boxW - 50, 27, 2);
 
     const box2X = 102 + boxW + 22;
-    drawRoundRect(ctx, box2X, boxY, boxW, 134, 18);
+    drawRoundRect(ctx, box2X, boxY, boxW, boxH, 18);
     ctx.fillStyle = "rgba(178, 53, 40, 0.06)";
     ctx.fill();
     ctx.fillStyle = "#6c747c";
-    ctx.font = `500 21px ${sans}`;
-    ctx.fillText("相爱相杀宿敌", box2X + 26, boxY + 20);
+    ctx.font = `500 20px ${sans}`;
+    ctx.fillText("相爱相杀宿敌", box2X + 26, boxY + 18);
     ctx.fillStyle = "#b23528";
-    ctx.font = `700 34px ${serif}`;
-    ctx.fillText(p.rival.name, box2X + 26, boxY + 52);
+    ctx.font = `700 32px ${serif}`;
+    ctx.fillText(p.rival.name, box2X + 26, boxY + 48);
     ctx.fillStyle = "#565e66";
     ctx.font = `400 19px ${sans}`;
-    wrapText(ctx, p.rival.desc, box2X + 26, boxY + 96, boxW - 50, 26, 1);
+    wrapText(ctx, p.rival.desc, box2X + 26, boxY + 94, boxW - 50, 27, 2);
 
     // 10. 页脚水印
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.fillStyle = "#91979e";
     ctx.font = `500 22px ${serif}`;
-    ctx.fillText("《测测你的灵魂对应哪位中国历史人物》· 40道生活情景趣味溯源", W / 2, 1326);
+    ctx.fillText("《测测你的灵魂对应哪位中国历史人物》· 40道生活情景趣味溯源", W / 2, 1328);
 
     return canvas.toDataURL("image/png");
   }
