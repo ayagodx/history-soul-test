@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="40道生活情景题，不考历史知识，测测你的灵魂对应哪位中国历史人物。支持生成小红书与朋友圈专属国风结果卡片。" />
+  <title>测测你的灵魂对应哪位中国历史人物</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <!-- 1. 首页 -->
+    <section id="view-landing" class="view active" aria-label="测试首页">
+      <div class="guofeng-card landing-card">
+        <div class="top-emblem">
+          <span class="emblem-line"></span>
+          <span class="emblem-text">千年魂印 · 趣味人格溯源</span>
+          <span class="emblem-line"></span>
+        </div>
+
+        <div class="landing-seal-wrap">
+          <div class="seal-badge" aria-hidden="true">魂印</div>
+        </div>
+
+        <h1 class="landing-title">
+          测测你的灵魂<br />对应哪位<span class="highlight">中国历史人物</span>
+        </h1>
+
+        <p class="landing-subtitle">
+          不考历史知识，不贴刻板标签。<br />
+          从 40 个现代生活切片里，照见你骨子里的风骨、谋略与锋芒。
+        </p>
+
+        <div class="meta-strip">
+          <div class="meta-item">
+            <span class="meta-num">40题</span>
+            <span class="meta-label">生活情景单选</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-num">7大阵营</span>
+            <span class="meta-label">14位传奇人物</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-num">约3分钟</span>
+            <span class="meta-label">生成专属晒图卡</span>
+          </div>
+        </div>
+
+        <div class="archetype-pills" aria-label="涵盖七大阵营">
+          <span class="archetype-pill">谋士</span>
+          <span class="archetype-pill">帝王</span>
+          <span class="archetype-pill">文人</span>
+          <span class="archetype-pill">侠客</span>
+          <span class="archetype-pill">诗人</span>
+          <span class="archetype-pill">将领</span>
+          <span class="archetype-pill">隐士</span>
+        </div>
+
+        <div id="resume-banner" class="resume-banner">
+          <span id="resume-text">检测到上次答到第 1 题</span>
+          <button id="btn-resume" type="button" class="resume-link">继续作答</button>
+        </div>
+
+        <button id="btn-start" type="button" class="btn-primary">开启灵魂溯源</button>
+
+        <p class="disclaimer-text">
+          本测试为趣味人格探索，非历史知识考核，亦非专业心理诊断。<br />
+          请凭第一直觉作答，答案无对错之分。
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. 答题页 -->
+    <section id="view-quiz" class="view" aria-label="答题界面">
+      <div class="quiz-header">
+        <div class="quiz-top-row">
+          <span id="chapter-badge" class="chapter-badge">第一卷 · 日常惯性</span>
+          <div class="progress-counter">
+            <strong id="q-current">1</strong><span> / 40</span>
+          </div>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="40" aria-valuenow="1">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="guofeng-card question-card">
+        <div id="question-stage" class="question-stage">
+          <div id="question-index-label" class="question-index-label">第 01 题</div>
+          <h2 id="question-text" class="question-text"></h2>
+          <div id="options-list" class="options-list" role="radiogroup"></div>
+        </div>
+
+        <div class="quiz-footer">
+          <button id="btn-prev" type="button" class="btn-nav" disabled>← 上一题</button>
+          <span class="quiz-tip">点选即自动跳转下一题</span>
+          <button id="btn-home" type="button" class="btn-nav">返回首页</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 推演过渡页 -->
+    <section id="view-loading" class="view" aria-label="生成结果中">
+      <div class="guofeng-card loading-wrap">
+        <div class="ink-ring">
+          <span class="ink-ring-inner">溯</span>
+        </div>
+        <h2 class="loading-title">正在校勘你的千年魂印</h2>
+        <p id="loading-step" class="loading-step">正在汇总 40 道情景选择…</p>
+      </div>
+    </section>
+
+    <!-- 4. 结果展示页 -->
+    <section id="view-result" class="view" aria-label="测试结果">
+      <!-- 适合直接截图的核心卡片 -->
+      <article class="guofeng-card result-hero">
+        <div class="result-top-bar">
+          <span id="res-archetype" class="archetype-chip">谋士阵营</span>
+          <span id="res-rarity" class="rarity-chip">稀有度 6.4%</span>
+        </div>
+
+        <div class="persona-header">
+          <h2 id="res-name" class="persona-name">诸葛亮</h2>
+          <div id="res-seal" class="seal-badge">卧龙</div>
+        </div>
+
+        <div id="res-dynasty" class="persona-dynasty">东汉末年 · 蜀汉</div>
+        <div id="res-tag" class="persona-tag">清醒兜底的顶级全局军师</div>
+
+        <blockquote id="res-quote" class="persona-quote"></blockquote>
+
+        <div id="res-traits" class="trait-tags"></div>
+
+        <div id="radar-wrap" class="radar-wrap" aria-label="六维灵魂雷达图"></div>
+        <div id="dim-bars" class="dim-bars"></div>
+      </article>
+
+      <!-- 深度性格解析 -->
+      <article class="guofeng-card detail-section">
+        <div class="detail-block">
+          <h3 class="section-heading"><span class="section-dot"></span>性格底色特写</h3>
+          <p id="res-summary" class="detail-text"></p>
+        </div>
+
+        <div class="detail-block">
+          <h3 class="section-heading"><span class="section-dot"></span>为什么是你？</h3>
+          <p id="res-reason" class="detail-text"></p>
+          <div id="res-personal-insight" class="personal-insight"></div>
+        </div>
+
+        <div class="detail-block">
+          <h3 class="section-heading"><span class="section-dot"></span>你的隐藏优势</h3>
+          <p id="res-strength" class="detail-text"></p>
+        </div>
+
+        <div class="detail-block">
+          <h3 class="section-heading"><span class="section-dot"></span>穿越古代 · 趣味彩蛋</h3>
+          <div id="res-easter-egg" class="easter-egg-box"></div>
+        </div>
+      </article>
+
+      <!-- 社交对比模块 -->
+      <article class="guofeng-card detail-section">
+        <h3 class="section-heading"><span class="section-dot"></span>灵魂磁场 · 快艾特朋友来测</h3>
+        <div class="relation-grid">
+          <div class="relation-card">
+            <div class="relation-label">灵魂共振搭子</div>
+            <div id="res-soulmate-name" class="relation-name"></div>
+            <p id="res-soulmate-desc" class="relation-desc"></p>
+          </div>
+          <div class="relation-card rival">
+            <div class="relation-label">相爱相杀宿敌</div>
+            <div id="res-rival-name" class="relation-name"></div>
+            <p id="res-rival-desc" class="relation-desc"></p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 互动操作按钮 -->
+      <div class="action-stack">
+        <button id="btn-poster" type="button" class="btn-primary">生成高清国风晒图卡（适配小红书/朋友圈）</button>
+        <div class="action-row">
+          <button id="btn-copy" type="button" class="btn-secondary">复制分享文案</button>
+          <button id="btn-retry" type="button" class="btn-secondary">重新测试</button>
+        </div>
+      </div>
+
+      <p class="disclaimer-text">
+        本测试为趣味人格探索，非历史知识考核，亦非专业心理诊断。
+      </p>
+    </section>
+  </main>
+
+  <!-- 高清结果卡片预览弹窗 -->
+  <div id="poster-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="poster-modal-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="poster-modal-title" class="modal-title">你的专属灵魂卡片</h3>
+        <button id="btn-close-modal" type="button" class="modal-close" aria-label="关闭">×</button>
+      </div>
+      <img id="poster-img" class="poster-preview-img" alt="专属历史人物测试结果卡片" />
+      <p class="poster-hint">手机微信/小红书内直接<strong>长按上方图片</strong>即可保存至相册</p>
+      <button id="btn-download-poster" type="button" class="btn-primary">保存高清图片</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
